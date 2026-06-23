@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Marion ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{overflow:hidden;height:100vh;background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);background-size:400% 400%;animation:bg 15s ease infinite;color:#fff}
+@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.screen{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;flex-direction:column;padding:20px;text-align:center}
+.glass{background:rgba(255,255,255,.15);backdrop-filter:blur(15px);padding:30px;border-radius:25px;max-width:900px;border:1px solid rgba(255,255,255,.3)}
+.hidden{display:none}
+input,button{padding:12px 18px;border-radius:25px;border:none;margin-top:12px}
+button{cursor:pointer;background:#ff4f81;color:white}
+.hearts{position:fixed;inset:0;overflow:hidden}
+.heart{position:absolute;animation:float linear infinite}
+@keyframes float{from{transform:translateY(100vh)}to{transform:translateY(-120px)}}
+video{width:90%;max-width:900px;border-radius:20px}
+#typedMessage{white-space:pre-wrap;line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<audio autoplay loop>
+  <source src="romantic-piano.mp3" type="audio/mpeg">
+</audio>
+
+<div class="screen" id="lockScreen">
+  <div class="glass">
+    <h1>🎂 Happy Birthday Marion ❤️</h1>
+    <p>A special gift created just for you</p>
+    <br>
+    <input type="password" id="password" placeholder="Enter Password">
+    <br>
+    <button onclick="unlockGift()">Unlock ❤️</button>
+  </div>
+</div>
+
+<div class="screen hidden" id="messageScreen">
+  <div class="glass">
+    <h1>Happy Birthday Marion ❤️</h1>
+    <div id="typedMessage"></div>
+  </div>
+</div>
+
+<div class="screen hidden" id="videoScreen">
+  <h1>🎥 One More Thing For You ❤️</h1>
+  <video id="birthdayVideo" controls autoplay>
+    <source src="lv_7590563128254074117_20260622172526.mp4" type="video/mp4">
+  </video>
+  <p style="margin-top:20px">Forever grateful for the memories ❤️<br>— Elius 😎</p>
+</div>
+
+<script>
+for(let i=0;i<40;i++){
+ let h=document.createElement('div');
+ h.className='heart';
+ h.innerHTML='❤️';
+ h.style.left=Math.random()*100+'%';
+ h.style.fontSize=(15+Math.random()*30)+'px';
+ h.style.animationDuration=(6+Math.random()*8)+'s';
+ document.getElementById('hearts').appendChild(h);
+}
+
+const birthdayMessage=`Happy Birthday, Marion ❤️
+
+I know today was difficult for both of us, and I never imagined I'd be wishing you a happy birthday under these circumstances.
+
+Still, I couldn't let this special day pass without reminding you how much you meant to me.
+
+Thank you for every smile, every conversation, every memory, and every moment we shared together.
+
+You became a very special part of my life, and regardless of where our paths lead from here, I will always appreciate the chapter we wrote together.
+
+As you celebrate your birthday today, I sincerely hope your life is filled with happiness, peace, success, and beautiful moments.
+
+You deserve to be celebrated, not only today, but every day.
+
+Some people enter our lives and leave a lasting mark. You are one of those people for me.
+
+Though things have changed, my gratitude for you remains.
+
+Happy Birthday Marion ❤️
+
+— Elius 😎 ❤️`;
+
+function typeMessage(){
+ let t=document.getElementById("typedMessage");
+ let i=0;
+ let timer=setInterval(()=>{
+  t.innerHTML+=birthdayMessage.charAt(i);
+  i++;
+  if(i>=birthdayMessage.length) clearInterval(timer);
+ },40);
+}
+
+function unlockGift(){
+ if(document.getElementById("password").value==="princess💞"){
+   document.getElementById("lockScreen").classList.add("hidden");
+   document.getElementById("messageScreen").classList.remove("hidden");
+   typeMessage();
+
+   for(let i=0;i<50;i++){
+     const heart=document.createElement("div");
+     heart.innerHTML="❤️";
+     heart.style.position="fixed";
+     heart.style.left="50%";
+     heart.style.top="50%";
+     heart.style.fontSize="30px";
+     heart.style.transform=`translate(${(Math.random()-0.5)*1000}px,${(Math.random()-0.5)*1000}px)`;
+     document.body.appendChild(heart);
+     setTimeout(()=>heart.remove(),2000);
+   }
+
+   setTimeout(()=>{
+      document.getElementById("messageScreen").classList.add("hidden");
+      document.getElementById("videoScreen").classList.remove("hidden");
+      document.getElementById("birthdayVideo").play();
+   },28000);
+ } else {
+   alert("Oops! That's not the secret password 💕");
+ }
+}
+</script>
+</body>
+</html>
